@@ -595,7 +595,7 @@ precision mediump float;
   function initGL() {
     if (gl) return true;
     try {
-      const opts = { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false };
+      const opts = { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: true };
       gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
       if (!gl) { stats.errors.push('webgl-unavailable'); return false; }
       try {
@@ -630,6 +630,7 @@ precision mediump float;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       for (const name of UNIFORMS) u[name] = gl.getUniformLocation(prog, name);
       gl.uniform1i(u.u_tex, 0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -715,8 +716,9 @@ precision mediump float;
     gl.uniform1f(u.u_brain, 0);
     if (video.readyState >= 2 && video.videoWidth > 0) {
       try {
+        gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
         hasFrame = true; stats.uploads++;
       } catch (e) {
         texBlocked = true;

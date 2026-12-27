@@ -222,3 +222,5 @@ input[type=range]::-webkit-slider-thumb {
   .seg-row { grid-template-columns: 1fr; }
   .chips { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); max-height: 140px; }
 }
+
+.sr-file { position: fixed; top: -100px; left: -100px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

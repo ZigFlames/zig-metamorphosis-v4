@@ -615,7 +615,7 @@ precision mediump float;
       const c = document.createElement('canvas');
       c.className = 'zig-metamorphosis-v3-canvas';
       c.style.cssText = 'position:absolute!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;z-index:2147483645;display:none;left:0;top:0;';
-      const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false }) || c.getContext('experimental-webgl');
+      const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }) || c.getContext('experimental-webgl');
       if (!gl) return false;
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
       const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
@@ -724,7 +724,7 @@ precision mediump float;
       }
       gl.uniform1f(this.u.u_brain, 0);
       if (v.readyState >= 2 && v.videoWidth > 0) {
-        try { gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); this.hasFrame = true; stats.uploads++; }
+        try { gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); this.hasFrame = true; stats.uploads++; }
         catch (e) { this.texBlocked = true; this.hideVideo(false); ui.toast('Light mode: this site blocks the full effect.'); return; }
       }
       if (!this.hasFrame) { this.canvas.style.display = 'none'; return; }
